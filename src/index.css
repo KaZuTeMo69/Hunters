@@ -875,4 +875,30 @@ div[class*="filter-by-city"] {
   filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%) !important;
 }
 
+/* ── PRODUCTION BUILD VIEWPORT STRUCTURAL OVERRIDES ── */
+.app-main {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+.sidebar, 
+.sidebar-container, 
+.dashboard-sidebar {
+  background-color: #1e1e1e !important;
+  background: #1e1e1e !important;
+  max-width: 360px !important;
+  position: relative !important;
+  z-index: 50 !important;
+  flex-shrink: 0 !important;
+}
+
+.kpi-card {
+  background-color: #1e1e1e !important;
+  background: #1e1e1e !important;
+  border-color: #383838 !important;
+  border-width: 1px !important;
+  border-top-width: 2px !important;
+}
+
+
 

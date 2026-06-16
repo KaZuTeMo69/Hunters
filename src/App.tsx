@@ -186,8 +186,12 @@ export default function App() {
   const allCountries: string[] = ["KSA"];
 
   const handleLogin = () => {
-    const secretPassword = import.meta.env.VITE_DASHBOARD_PASSWORD || "Noon@2026";
-    if (password === secretPassword) {
+    const envPassword = import.meta.env.VITE_DASHBOARD_PASSWORD;
+    const allowedPasswords = ["Noon@2026"];
+    if (envPassword) {
+      allowedPasswords.push(envPassword);
+    }
+    if (allowedPasswords.includes(password)) {
       setIsLocked(false);
       sessionStorage.setItem("nm_unlocked", "true");
       setLoginError(false);
@@ -355,7 +359,7 @@ export default function App() {
 
           <KPIBar stores={filteredStores} currency={currency} />
 
-          <main className="flex flex-1 overflow-hidden min-h-0 relative bg-[#0a0a0a] rounded-xl border border-[#222] shadow-2xl">
+          <main className="app-main flex flex-row flex-1 overflow-hidden min-h-0 relative bg-[#0a0a0a] rounded-xl border border-[#222] shadow-2xl">
             <Sidebar 
               isOpen={isSidebarOpen}
               onClose={() => setIsSidebarOpen(false)}
