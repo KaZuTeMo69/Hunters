@@ -453,23 +453,23 @@ export default function MapComponent({
     <div id="map" className="w-full h-full relative cursor-default">
       {/* Floating Coordinate Search Bar */}
       <div 
-        className="absolute top-4 left-1/2 -translate-x-1/2 w-[340px] max-w-[90vw] z-[1000] pointer-events-auto"
+        className="absolute top-4 left-1/2 -translate-x-1/2 sm:w-[340px] w-[220px] max-w-[90vw] z-[1000] pointer-events-auto transition-all duration-300"
         onClick={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.stopPropagation()}
       >
         <form onSubmit={handleSearchCoords} className="flex flex-col gap-1.5">
-          <div className="flex items-center bg-[#111111]/90 backdrop-blur-md border border-[#333] hover:border-gray-500 rounded-xl px-3 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all">
-            <Search size={16} className="text-gray-400 mr-2 shrink-0" />
+          <div className="flex items-center bg-[#111111]/90 backdrop-blur-md border border-[#333] hover:border-gray-500 rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all overflow-hidden">
+            <Search size={15} className="text-gray-400 mr-1.5 sm:mr-2 shrink-0" />
             <input 
               type="text"
-              placeholder="Search coordinates (Lat, Lng)..."
+              placeholder="Search coordinates..."
               value={searchInput}
               onChange={(e) => {
                 setSearchInput(e.target.value);
                 if (searchError) setSearchError("");
               }}
-              className="flex-1 bg-transparent text-xs text-white border-none outline-none font-sans placeholder:text-gray-600 pr-2 h-8"
+              className="flex-1 bg-transparent text-[11px] sm:text-xs text-white border-none outline-none font-sans placeholder:text-gray-600 pr-1.5 sm:pr-2 h-7 sm:h-8 min-w-0"
               title="Enter Lat, Lng coordinates, e.g., 24.7136, 46.6753"
             />
             {searchInput && (
@@ -478,12 +478,12 @@ export default function MapComponent({
                 onClick={() => { setSearchInput(""); setTempPin(null); setSearchError(""); }}
                 className="p-1 text-gray-500 hover:text-white transition-colors cursor-pointer shrink-0"
               >
-                <X size={14} />
+                <X size={13} />
               </button>
             )}
             <button 
               type="submit"
-              className="bg-[#fbbf24] hover:opacity-90 text-black text-[10px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-lg ml-1 shrink-0 cursor-pointer active:scale-95 transition-transform"
+              className="bg-[#fbbf24] hover:opacity-90 text-black text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-lg ml-0.5 sm:ml-1 shrink-0 cursor-pointer active:scale-95 transition-transform"
             >
               Go
             </button>
