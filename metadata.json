@@ -1,0 +1,8 @@
+{
+  "name": "Hunters: noon minutes · Dark Store Tracker",
+  "description": "KSA Operations Dashboard for Hunters to track dark stores, contracts, and geographic distribution with Google Sheets integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
